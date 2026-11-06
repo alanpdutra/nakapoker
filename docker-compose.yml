@@ -1,0 +1,25 @@
+services:
+  nalapoker:
+    build: .
+    image: nalapoker:latest
+    container_name: nalapoker
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4000}:4000"
+    environment:
+      PORT: 4000
+      DATABASE_PATH: /data/nalapoker.db
+      # O backend serve o front no mesmo host, entao a origem propria basta.
+      # Para expor por outro nome, liste-o aqui separado por virgula.
+      WEB_ORIGIN: ${WEB_ORIGIN:-*}
+      AZURE_ORG_URL: ${AZURE_ORG_URL:-}
+      AZURE_PAT: ${AZURE_PAT:-}
+      AZURE_DEFAULT_PROJECT: ${AZURE_DEFAULT_PROJECT:-}
+      AZURE_EFFORT_FIELD: ${AZURE_EFFORT_FIELD:-Microsoft.VSTS.Scheduling.Effort}
+      AZURE_BUG_EFFORT_FIELD: ${AZURE_BUG_EFFORT_FIELD:-}
+      SCRUM_MASTER_PASSWORD: ${SCRUM_MASTER_PASSWORD:-}
+    volumes:
+      - nalapoker-data:/data
+
+volumes:
+  nalapoker-data:

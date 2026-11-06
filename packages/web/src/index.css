@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-felt-950: #0a0f14;
+  --color-felt-900: #0e1620;
+  --color-felt-850: #121c28;
+  --color-felt-800: #16212e;
+  --color-felt-700: #1e2c3c;
+  --color-felt-600: #2b3c50;
+
+  --color-ink-100: #eef4fb;
+  --color-ink-300: #b6c6d8;
+  --color-ink-500: #7e93aa;
+
+  --color-accent: #6366f1;
+  --color-accent-soft: #818cf8;
+  --color-good: #10b981;
+  --color-warn: #f59e0b;
+  --color-bad: #f43f5e;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(244 63 94 / 0.55); }
+  50%      { box-shadow: 0 0 0 12px rgb(244 63 94 / 0); }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+html, body { height: 100%; }
+
+/*
+ * min-height, nao height: com height fixo o conteudo mais alto que a viewport
+ * transborda o container e o cabecalho sticky perde a referencia de rolagem.
+ */
+#root { min-height: 100%; }
+
+body {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, #1b2a3d 0%, transparent 60%),
+    var(--color-felt-950);
+  color: var(--color-ink-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Barras de rolagem discretas, para nao brigar com o fundo escuro. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-felt-600) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--color-felt-600); border-radius: 4px; }
+
+/*
+ * Conteudo vindo do Azure DevOps (descricao, criterios, comentarios).
+ * O HTML e higienizado antes de chegar aqui; isto so cuida da aparencia.
+ */
+.azure-html {
+  color: var(--color-ink-300);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.azure-html > * + * { margin-top: 0.7em; }
+.azure-html h1, .azure-html h2, .azure-html h3, .azure-html h4 {
+  color: var(--color-ink-100);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.azure-html h1 { font-size: 1.15rem; }
+.azure-html h2 { font-size: 1.05rem; }
+.azure-html h3, .azure-html h4 { font-size: 0.95rem; }
+.azure-html a { color: var(--color-accent-soft); text-decoration: underline; }
+.azure-html ul, .azure-html ol { padding-left: 1.4em; }
+.azure-html ul { list-style: disc; }
+.azure-html ol { list-style: decimal; }
+.azure-html li + li { margin-top: 0.3em; }
+.azure-html code {
+  background: var(--color-felt-800);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.85em;
+}
+.azure-html pre {
+  background: var(--color-felt-900);
+  border: 1px solid var(--color-felt-700);
+  border-radius: 8px;
+  padding: 0.75rem;
+  overflow-x: auto;
+}
+.azure-html pre code { background: none; padding: 0; }
+.azure-html blockquote {
+  border-left: 3px solid var(--color-felt-600);
+  padding-left: 0.9em;
+  color: var(--color-ink-500);
+}
+.azure-html table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  display: block;
+  overflow-x: auto;
+}
+.azure-html th, .azure-html td {
+  border: 1px solid var(--color-felt-700);
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+.azure-html th { background: var(--color-felt-800); color: var(--color-ink-100); }
+.azure-html img { max-width: 100%; height: auto; border-radius: 6px; }
+
+/* O relatorio precisa sair limpo na impressao / PDF. */
+@media print {
+  body { background: #fff; color: #111; }
+  .no-print { display: none !important; }
+  .print-plain {
+    background: #fff !important;
+    color: #111 !important;
+    border-color: #ccc !important;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "nalapoker",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Planning Poker em tempo real integrado ao Azure DevOps",
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=@nalapoker/server & npm run dev --workspace=@nalapoker/web",
+    "dev:server": "npm run dev --workspace=@nalapoker/server",
+    "dev:web": "npm run dev --workspace=@nalapoker/web",
+    "build": "npm run build --workspace=@nalapoker/web",
+    "start": "npm run start --workspace=@nalapoker/server",
+    "typecheck": "tsc -b packages/server packages/web",
+    "smoke": "tsx scripts/smoke.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts"
+  }
+}
