@@ -4,6 +4,12 @@ Planning Poker em tempo real para times que estimam no Azure DevOps.
 O time entra por um link, vota às cegas, o Scrum Master revela as cartas, e o
 valor fechado volta para o campo **Effort** do work item, sem sair da reunião.
 
+![Sala de votação com os votos ainda escondidos](docs/screenshots/sala-votando.png)
+
+| Cartas reveladas, com a divergência destacada | Indicadores do time ao longo das sprints |
+|---|---|
+| ![Cartas reveladas](docs/screenshots/sala-revelada.png) | ![Indicadores](docs/screenshots/indicadores.png) |
+
 ---
 
 ## O que ele faz
